@@ -1,0 +1,21 @@
+<?php
+
+return [
+    'ebay' => [
+        'app_id' => 'YOUR_EBAY_APP_ID',
+        'dev_id' => 'YOUR_EBAY_DEV_ID',
+        'cert_id' => 'YOUR_EBAY_CERT_ID',
+        'version' => '1179',
+        'runame' => 'YOUR_EBAY_RUNAME',
+        'scope' => 'https://api.ebay.com/oauth/api_scope https://api.ebay.com/oauth/api_scope/sell.marketing.readonly https://api.ebay.com/oauth/api_scope/sell.marketing https://api.ebay.com/oauth/api_scope/sell.inventory.readonly https://api.ebay.com/oauth/api_scope/sell.inventory https://api.ebay.com/oauth/api_scope/sell.account.readonly https://api.ebay.com/oauth/api_scope/sell.account https://api.ebay.com/oauth/api_scope/sell.fulfillment.readonly https://api.ebay.com/oauth/api_scope/sell.fulfillment https://api.ebay.com/oauth/api_scope/sell.analytics.readonly https://api.ebay.com/oauth/api_scope/sell.finances https://api.ebay.com/oauth/api_scope/sell.payment.dispute https://api.ebay.com/oauth/api_scope/commerce.identity.readonly https://api.ebay.com/oauth/api_scope/commerce.notification.subscription https://api.ebay.com/oauth/api_scope/commerce.notification.subscription.readonly'
+    ],
+    'bonanza' => [
+        'dev_name' => 'YOUR_BONANZA_DEV_NAME',
+        'cert_name' => 'YOUR_BONANZA_CERT_NAME',
+    ],
+    'etsy' => [
+        'client_id' => 'YOUR_ETSY_CLIENT_ID',
+        'redirect_uri' => 'https://bonanzaconnect.com/etsy-auth',
+        'scope' => 'listings_r%20listings_w%20transactions_r%20transactions_w'
+    ],
+];

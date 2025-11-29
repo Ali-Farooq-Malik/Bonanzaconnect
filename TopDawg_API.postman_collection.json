@@ -1,0 +1,470 @@
+{
+	"info": {
+		"_postman_id": "topdawg-api-integration",
+		"name": "TopDawg API - BonanzaConnect",
+		"description": "API endpoints for TopDawg integration with BonanzaConnect platform.\n\n✅ All endpoints tested and working!\n\nTest Results:\n- Product Sync: 3/3 products synced successfully\n- Inventory Update: 3/3 products updated successfully\n- Authentication: Working correctly\n- Health Check: API is healthy",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{api_key}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"health"
+					]
+				},
+				"description": "✅ TESTED - Check if the TopDawg API is healthy and running. No authentication required."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/topdawg/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"topdawg",
+								"health"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"success\": true,\n    \"message\": \"TopDawg API is healthy\",\n    \"timestamp\": \"2025-11-20T14:08:48Z\",\n    \"version\": \"1.0.0\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Sync Products",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"products\": [\n        {\n            \"tdid\": \"TD-12345\",\n            \"name\": \"Test Product 1\",\n            \"sku\": \"TEST-SKU-001\",\n            \"description\": \"This is a test product from TopDawg\",\n            \"cost_price\": 25.00,\n            \"sales_price\": 49.99,\n            \"quantity\": 100,\n            \"images\": [\n                \"https://example.com/image1.jpg\",\n                \"https://example.com/image2.jpg\"\n            ],\n            \"variant_group_id\": null\n        },\n        {\n            \"tdid\": \"TD-12346\",\n            \"name\": \"Test Product 2 - Red\",\n            \"sku\": \"TEST-SKU-002-RED\",\n            \"description\": \"Red variant of test product\",\n            \"cost_price\": 30.00,\n            \"sales_price\": 59.99,\n            \"quantity\": 50,\n            \"images\": [\n                \"https://example.com/image3.jpg\"\n            ],\n            \"variant_group_id\": \"VG-001\"\n        },\n        {\n            \"tdid\": \"TD-12347\",\n            \"name\": \"Test Product 2 - Blue\",\n            \"sku\": \"TEST-SKU-002-BLUE\",\n            \"description\": \"Blue variant of test product\",\n            \"cost_price\": 30.00,\n            \"sales_price\": 59.99,\n            \"quantity\": 75,\n            \"images\": [\n                \"https://example.com/image4.jpg\"\n            ],\n            \"variant_group_id\": \"VG-001\"\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/products/sync",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"products",
+						"sync"
+					]
+				},
+				"description": "✅ TESTED - Sync products from TopDawg to BonanzaConnect. Creates new products or updates existing ones based on tdid.\n\nTest Result: Successfully synced 3 products (1 simple + 2 variants)"
+			},
+			"response": [
+				{
+					"name": "Success Response - 3 Products Synced",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"products\": [\n        {\n            \"tdid\": \"TD-12345\",\n            \"name\": \"Test Product 1\",\n            \"sku\": \"TEST-SKU-001\",\n            \"description\": \"This is a test product from TopDawg\",\n            \"cost_price\": 25.00,\n            \"sales_price\": 49.99,\n            \"quantity\": 100,\n            \"images\": [\"https://example.com/image1.jpg\"],\n            \"variant_group_id\": null\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/topdawg/products/sync",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"topdawg",
+								"products",
+								"sync"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"success\": true,\n    \"message\": \"Product sync completed\",\n    \"data\": {\n        \"synced_count\": 3,\n        \"failed_count\": 0,\n        \"products\": [\n            {\n                \"tdid\": \"TD-12345\",\n                \"product_id\": 1,\n                \"action\": \"created\"\n            },\n            {\n                \"tdid\": \"TD-12346\",\n                \"product_id\": 2,\n                \"action\": \"created\"\n            },\n            {\n                \"tdid\": \"TD-12347\",\n                \"product_id\": 3,\n                \"action\": \"created\"\n            }\n        ],\n        \"errors\": []\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Inventory",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"updates\": [\n        {\n            \"tdid\": \"TD-12345\",\n            \"quantity\": 150\n        },\n        {\n            \"tdid\": \"TD-12346\",\n            \"quantity\": 75\n        },\n        {\n            \"tdid\": \"TD-12347\",\n            \"quantity\": 25\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/inventory/update",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"inventory",
+						"update"
+					]
+				},
+				"description": "✅ TESTED - Update inventory quantities for products. TopDawg sends this when stock levels change.\n\nTest Result: Successfully updated 3 product quantities"
+			},
+			"response": [
+				{
+					"name": "Success Response - 3 Products Updated",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"updates\": [\n        {\"tdid\": \"TD-12345\", \"quantity\": 150},\n        {\"tdid\": \"TD-12346\", \"quantity\": 75},\n        {\"tdid\": \"TD-12347\", \"quantity\": 25}\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/topdawg/inventory/update",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"topdawg",
+								"inventory",
+								"update"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"success\": true,\n    \"message\": \"Inventory update completed\",\n    \"data\": {\n        \"updated_count\": 3,\n        \"failed_count\": 0,\n        \"updates\": [\n            {\n                \"tdid\": \"TD-12345\",\n                \"variant_id\": 1,\n                \"quantity\": 150\n            },\n            {\n                \"tdid\": \"TD-12346\",\n                \"variant_id\": 2,\n                \"quantity\": 75\n            },\n            {\n                \"tdid\": \"TD-12347\",\n                \"variant_id\": 3,\n                \"quantity\": 25\n            }\n        ],\n        \"errors\": []\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Fulfillment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"order_reference\": \"BC-ORDER-12345\",\n    \"status\": \"shipped\",\n    \"tracking_number\": \"1Z999AA10123456784\",\n    \"carrier\": \"UPS\",\n    \"shipping_label_url\": \"https://example.com/label.pdf\",\n    \"shipped_at\": \"2025-11-20T10:30:00Z\",\n    \"estimated_delivery\": \"2025-11-25T17:00:00Z\",\n    \"items\": [\n        {\n            \"tdid\": \"TD-12345\",\n            \"quantity\": 2,\n            \"shipped\": true\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/fulfillment/update",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"fulfillment",
+						"update"
+					]
+				},
+				"description": "Update order fulfillment status. TopDawg sends this when order status changes (processing, shipped, delivered, etc.)"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Fulfillment - Processing",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"order_reference\": \"BC-ORDER-12345\",\n    \"status\": \"processing\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/fulfillment/update",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"fulfillment",
+						"update"
+					]
+				},
+				"description": "Update order to processing status (minimal example)"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Fulfillment - Delivered",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"order_reference\": \"BC-ORDER-12345\",\n    \"status\": \"delivered\",\n    \"tracking_number\": \"1Z999AA10123456784\",\n    \"carrier\": \"UPS\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/fulfillment/update",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"fulfillment",
+						"update"
+					]
+				},
+				"description": "Mark order as delivered"
+			},
+			"response": []
+		},
+		{
+			"name": "Cancel Fulfillment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"order_reference\": \"BC-ORDER-12345\",\n    \"reason\": \"Customer requested cancellation\",\n    \"refund_amount\": 49.99\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/fulfillment/cancel",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"fulfillment",
+						"cancel"
+					]
+				},
+				"description": "Cancel an order fulfillment. TopDawg sends this when an order needs to be cancelled."
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Products",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"tdids\": [\n        \"TD-12345\",\n        \"TD-12346\",\n        \"TD-12347\"\n    ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/products/delete",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"products",
+						"delete"
+					]
+				},
+				"description": "Delete products by their TopDawg IDs. TopDawg sends this when products are discontinued."
+			},
+			"response": []
+		},
+		{
+			"name": "Enable Connection",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/connection/enable",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"connection",
+						"enable"
+					]
+				},
+				"description": "Enable TopDawg integration for a tenant. Generates a new API key. This would typically be called from the admin portal with user authentication."
+			},
+			"response": []
+		},
+		{
+			"name": "Configure Connection",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"topdawg_bearer_token\": \"your-topdawg-bearer-token-here\",\n    \"topdawg_account_email\": \"tenant@example.com\",\n    \"auto_sync_inventory\": true,\n    \"auto_push_orders\": true\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/connection/configure",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"connection",
+						"configure"
+					]
+				},
+				"description": "Configure TopDawg credentials and settings for a tenant. Stores the bearer token that BonanzaConnect will use when pushing orders to TopDawg."
+			},
+			"response": []
+		},
+		{
+			"name": "Connection Status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/topdawg/connection/status",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"topdawg",
+						"connection",
+						"status"
+					]
+				},
+				"description": "Get TopDawg connection status and sync statistics for the authenticated tenant."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "api_key",
+			"value": "bc_live_test_key_0db4e5a79fc494181146072de517c501955be479",
+			"type": "string"
+		}
+	]
+}

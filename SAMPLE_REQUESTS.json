@@ -1,0 +1,317 @@
+{
+    "info": {
+        "name": "TopDawg API - Sample Requests",
+        "description": "Ready-to-use sample requests for testing TopDawg API endpoints locally"
+    },
+    "requests": {
+        "1_health_check": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/v1/topdawg/health",
+            "headers": {},
+            "body": null
+        },
+        "2_enable_connection": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/connection/enable",
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "body": {
+                "tenant_id": 1,
+                "tenant_code": "test_store",
+                "db_name": "bonanza_db"
+            }
+        },
+        "3_configure_connection": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/connection/configure",
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "body": {
+                "tenant_id": 1,
+                "bearer_token": "dummy_topdawg_token_for_testing_123456",
+                "account_email": "test@example.com",
+                "auto_sync_inventory": true,
+                "auto_push_orders": true
+            }
+        },
+        "4_sync_products": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/products/sync",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "products": [
+                    {
+                        "tdid": "TD-DEMO-001",
+                        "name": "Wireless Bluetooth Headphones",
+                        "sku": "WBH-001",
+                        "description": "Premium wireless headphones with noise cancellation",
+                        "cost_price": 45.00,
+                        "sales_price": 89.99,
+                        "quantity": 150,
+                        "brand": "AudioTech",
+                        "upc": "123456789012",
+                        "department": "Electronics",
+                        "section": "Audio",
+                        "category": "Headphones",
+                        "pack_of": 1,
+                        "international_shipping": "yes",
+                        "weight": 0.3,
+                        "dimensions": {
+                            "length": 20,
+                            "width": 18,
+                            "height": 8
+                        },
+                        "images": [
+                            "https://example.com/headphones-1.jpg",
+                            "https://example.com/headphones-2.jpg"
+                        ],
+                        "product_images": [
+                            "https://example.com/headphones-main.jpg"
+                        ],
+                        "channel_restrictions": [],
+                        "msrp": 129.99,
+                        "variant_group_id": null
+                    },
+                    {
+                        "tdid": "TD-DEMO-002",
+                        "name": "Wireless Mouse - Black",
+                        "sku": "WM-002-BLK",
+                        "description": "Ergonomic wireless mouse",
+                        "cost_price": 15.00,
+                        "sales_price": 29.99,
+                        "quantity": 200,
+                        "brand": "TechGear",
+                        "upc": "123456789013",
+                        "images": [
+                            "https://example.com/mouse-black.jpg"
+                        ],
+                        "variant_group_id": "VG-MOUSE-01"
+                    },
+                    {
+                        "tdid": "TD-DEMO-003",
+                        "name": "Wireless Mouse - White",
+                        "sku": "WM-002-WHT",
+                        "description": "Ergonomic wireless mouse",
+                        "cost_price": 15.00,
+                        "sales_price": 29.99,
+                        "quantity": 180,
+                        "brand": "TechGear",
+                        "upc": "123456789014",
+                        "images": [
+                            "https://example.com/mouse-white.jpg"
+                        ],
+                        "variant_group_id": "VG-MOUSE-01"
+                    }
+                ]
+            }
+        },
+        "5_update_inventory": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/inventory/update",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "updates": [
+                    {
+                        "tdid": "TD-DEMO-001",
+                        "quantity": 175
+                    },
+                    {
+                        "tdid": "TD-DEMO-002",
+                        "quantity": 220
+                    },
+                    {
+                        "tdid": "TD-DEMO-003",
+                        "quantity": 195
+                    }
+                ]
+            }
+        },
+        "6_update_prices": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/prices/update",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "updates": [
+                    {
+                        "tdid": "TD-DEMO-001",
+                        "cost_price": 47.00,
+                        "sales_price": 94.99
+                    },
+                    {
+                        "tdid": "TD-DEMO-002",
+                        "cost_price": 16.00,
+                        "sales_price": 32.99
+                    }
+                ]
+            }
+        },
+        "7_fulfillment_processing": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/fulfillment/update",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "order_reference": "1",
+                "status": "processing"
+            }
+        },
+        "8_fulfillment_shipped": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/fulfillment/update",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "order_reference": "1",
+                "status": "shipped",
+                "tracking_number": "1Z999AA10123456784",
+                "carrier": "UPS",
+                "shipping_label_url": "https://example.com/label-12345.pdf",
+                "shipped_at": "2025-11-29T10:00:00Z",
+                "estimated_delivery": "2025-12-02T17:00:00Z",
+                "items": [
+                    {
+                        "tdid": "TD-DEMO-001",
+                        "quantity": 2,
+                        "shipped": true
+                    }
+                ]
+            }
+        },
+        "9_fulfillment_delivered": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/fulfillment/update",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "order_reference": "1",
+                "status": "delivered",
+                "tracking_number": "1Z999AA10123456784",
+                "carrier": "UPS"
+            }
+        },
+        "10_webhook_product_update": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/webhook/product-update",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "products": [
+                    {
+                        "tdid": "TD-DEMO-001",
+                        "name": "Wireless Bluetooth Headphones - Updated",
+                        "sales_price": 84.99,
+                        "quantity": 160
+                    }
+                ]
+            }
+        },
+        "11_webhook_order_status": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/webhook/order-status",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "order_reference": "1",
+                "status": "shipped"
+            }
+        },
+        "12_webhook_fulfillment": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/webhook/fulfillment",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "order_reference": "1",
+                "status": "delivered",
+                "tracking_number": "1Z999AA10123456784",
+                "carrier": "UPS"
+            }
+        },
+        "13_delete_products": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/v1/topdawg/products/delete",
+            "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": {
+                "tdids": [
+                    "TD-DEMO-001",
+                    "TD-DEMO-002",
+                    "TD-DEMO-003"
+                ]
+            }
+        },
+        "14_connection_status": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/v1/topdawg/connection/status",
+            "headers": {
+                "Authorization": "Bearer YOUR_API_KEY_HERE"
+            },
+            "body": null
+        }
+    },
+    "instructions": {
+        "step_1": "Start Laravel server: php artisan serve",
+        "step_2": "Send request '2_enable_connection' to generate API key",
+        "step_3": "Copy the api_key from the response",
+        "step_4": "Replace 'YOUR_API_KEY_HERE' in all subsequent requests",
+        "step_5": "Test endpoints in order from 1 to 14",
+        "note": "All sample data is dummy data for local testing"
+    },
+    "dummy_data": {
+        "tenant_info": {
+            "tenant_id": 1,
+            "tenant_code": "test_store",
+            "db_name": "bonanza_db"
+        },
+        "topdawg_config": {
+            "bearer_token": "dummy_topdawg_token_for_testing_123456",
+            "account_email": "test@example.com"
+        },
+        "sample_products": [
+            {
+                "tdid": "TD-DEMO-001",
+                "name": "Wireless Bluetooth Headphones",
+                "price": 89.99
+            },
+            {
+                "tdid": "TD-DEMO-002",
+                "name": "Wireless Mouse - Black",
+                "price": 29.99
+            },
+            {
+                "tdid": "TD-DEMO-003",
+                "name": "Wireless Mouse - White",
+                "price": 29.99
+            }
+        ],
+        "sample_tracking": {
+            "tracking_number": "1Z999AA10123456784",
+            "carrier": "UPS"
+        }
+    }
+}
